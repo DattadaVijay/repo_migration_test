@@ -1,0 +1,22 @@
+name: Promote to UAT
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  deploy-uat:
+    if: startsWith(github.event.release.tag_name, 'preview-')
+    runs-on: ubuntu-latest
+    environment: uat
+
+    steps:
+      - name: Checkout release code
+        uses: actions/checkout@v4
+
+      - name: Deploy to UAT
+        run: |
+          echo "Deploying to UAT"
+          echo "Release: $GITHUB_REF_NAME"
+          echo "Commit: $GITHUB_SHA"
+          ls -la
