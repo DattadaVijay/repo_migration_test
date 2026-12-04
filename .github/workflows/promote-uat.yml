@@ -25,5 +25,5 @@ jobs:
       - name: Deploy to Databricks UAT
         run: |
           databricks repos update \
-            /Shared/repo_migration_UAT \
-            --tag "$GITHUB_REF_NAME"
+          /Shared/repo_migration_UAT \
+          --tag "$GITHUB_REF_NAME"
