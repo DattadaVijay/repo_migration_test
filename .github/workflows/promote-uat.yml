@@ -10,13 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     environment: uat
 
-    steps:
-      - name: Checkout release code
-        uses: actions/checkout@v4
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      DATABRICKS_AUTH_TYPE: pat
 
-      - name: Deploy to UAT
+    steps:
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Verify Databricks authentication
+        run: databricks current-user me
+
+      - name: Deploy to Databricks UAT
         run: |
-          echo "Deploying to UAT"
-          echo "Release: $GITHUB_REF_NAME"
-          echo "Commit: $GITHUB_SHA"
-          ls -la
+          databricks repos update \
+            /Shared/migration_UAT \
+            --tag "$GITHUB_REF_NAME"
